@@ -1,8 +1,11 @@
 import type { ListingType, SortType } from '$lib/api/types'
 import { LINKED_INSTANCE_URL } from '$lib/app/instance.svelte'
+import { settings } from '$lib/app/settings.svelte'
 
 export function load({ url }) {
-  const sort = (url.searchParams.get('sort') as SortType) || 'TopDay'
+  const sort =
+    (url.searchParams.get('sort') as SortType) ||
+    settings.defaultSort.communities
   const page = Number(url.searchParams.get('page')) || 1
   const query = url.searchParams.get('q') || ''
 
