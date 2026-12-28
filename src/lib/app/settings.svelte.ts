@@ -65,6 +65,10 @@ const settingsSchema = {
       default: 'Hot' as CommentSortType,
       env: 'PUBLIC_DEFAULT_COMMENT_SORT',
     },
+    communities: {
+      default: 'TopDay' as SortType,
+      env: 'PUBLIC_DEFAULT_COMMUNITY_SORT',
+    },
   },
   hidePosts: {
     deleted: { default: false, env: 'PUBLIC_HIDE_DELETED' },

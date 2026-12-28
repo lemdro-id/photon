@@ -115,7 +115,9 @@ If you're hosting Photon for a Lemmy instance, you'll almost definitely want to 
 
 ##### Default Photon options
 
-Photon has extensive user configuration options, and you can set the defaults for them with the environment variables found at `src/lib/settings.ts`, by looking at the `defaultSettings` object.
+Photon has extensive user configuration options, and you can set the defaults for them with the environment variables found at `src/lib/app/settings.svelte.ts`, by looking at the `defaultSettings` object.
+
+- `PUBLIC_DEFAULT_COMMUNITY_SORT` `SortType` (default: `TopDay`): Default sort for the Explore / Communities page when the URL has no `sort` parameter. Smaller instances may prefer `TopWeek` so quieter communities still appear.
 
 ## Additional tips
 
