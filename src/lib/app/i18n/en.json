@@ -437,7 +437,9 @@
                 "deny": "Deny",
                 "approve": "Approve",
                 "reason": "Reason",
-                "modalTitle": "Deny application"
+                "modalTitle": "Deny application",
+                "emailVerified": "Verified",
+                "emailUnverified": "Unverified"
             },
             "taglines": {
                 "title": "Taglines",
