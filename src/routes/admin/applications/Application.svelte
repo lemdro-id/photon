@@ -10,7 +10,14 @@
   import ApplicationDenyModal from '$lib/feature/moderation/ApplicationDenyModal.svelte'
   import UserLink from '$lib/feature/user/UserLink.svelte'
   import { publishedToDate } from '$lib/ui/util/date'
-  import { Button, ButtonGroup, Label, Material, toast } from 'mono-svelte'
+  import {
+    Badge,
+    Button,
+    ButtonGroup,
+    Label,
+    Material,
+    toast,
+  } from 'mono-svelte'
   import RelativeDate from 'mono-svelte/util/RelativeDate.svelte'
   import {
     Check,
@@ -102,6 +109,22 @@
     <span class="text-sm">
       <UserLink user={application.creator} avatar avatarSize={20} />
     </span>
+    {#if application.creator_local_user.email}
+      <span
+        class="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-zinc-400"
+      >
+        <span class="break-all">{application.creator_local_user.email}</span>
+        <Badge
+          color={application.creator_local_user.email_verified
+            ? 'green-subtle'
+            : 'yellow-subtle'}
+        >
+          {application.creator_local_user.email_verified
+            ? $t('routes.admin.applications.emailVerified')
+            : $t('routes.admin.applications.emailUnverified')}
+        </Badge>
+      </span>
+    {/if}
   </div>
   <div>
     <Material
