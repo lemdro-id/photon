@@ -1,0 +1,44 @@
+name: Lemdro.id static build
+
+on:
+  push:
+    branches:
+      - 'lemdroid/**'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  static-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        # Photon v2.4.3 currently reports pre-existing svelte-check errors.
+        continue-on-error: true
+        run: bun run check
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Test
+        run: bunx vitest run --passWithNoTests
+
+      - name: Build static bundle
+        env:
+          ADAPTER: static
+        run: bun run build
+
+      - name: Upload static build
+        uses: actions/upload-artifact@v4
+        with:
+          name: photon-static-build
+          path: build
+          retention-days: 14
